@@ -111,8 +111,9 @@ def convert_to_datatree(obj, **kwargs):
         dataset = obj
     elif isinstance(obj, xr.DataArray):
         if obj.name is None:
-            obj.name = "x"
-        dataset = obj.to_dataset()
+            dataset = obj.to_dataset(name="x")
+        else:
+            dataset = obj.to_dataset()
     elif isinstance(obj, dict):
         dataset = dict_to_dataset(obj, **kwargs)
     elif isinstance(obj, np.ndarray):

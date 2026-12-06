@@ -3,6 +3,7 @@ import os
 
 import numpy as np
 import pytest
+import xarray as xr
 
 from arviz_base import convert_to_dataset, convert_to_datatree
 
@@ -10,6 +11,15 @@ netcdf_nightlies_skip = pytest.mark.skipif(
     os.environ.get("NIGHTLIES", "FALSE") == "TRUE",
     reason="Skip netcdf4 dependent tests from nightlies as it generally takes longer to update.",
 )
+
+
+def test_convert_to_datatree_unnamed_dataarray_does_not_mutate_input():
+    arr = xr.DataArray([10, 20, 30])
+
+    result = convert_to_datatree(arr)
+
+    assert arr.name is None
+    assert "x" in result.posterior.data_vars
 
 
 def test_1d_dataset():
