@@ -323,3 +323,10 @@ def test_ndarray_to_dataarray_scalar(mode):
     da = ndarray_to_dataarray(ary, "x", dims=[], sample_dims=[])
     assert not da.dims
     assert da.item() == 2
+
+
+def test_dict_to_dataset_nested_lists():
+    ary = [[0.5, 1.5, 2.5], [3.5, 4.5, 5.5]]
+    dataset = dict_to_dataset({"a": ary})
+    assert dataset.a.dims == ("chain", "draw")
+    np.testing.assert_array_equal(dataset.a.values, np.array(ary))

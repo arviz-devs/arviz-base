@@ -195,6 +195,9 @@ def ndarray_to_dataarray(
     if isinstance(ary, xr.DataArray):
         return ary
 
+    if not hasattr(ary, "shape"):
+        ary = np.asarray(ary)
+
     if dims is None:
         dims = []
 
@@ -207,7 +210,7 @@ def ndarray_to_dataarray(
     else:
         var_dims = dims
     var_dims, var_coords = generate_dims_coords(
-        ary.shape if hasattr(ary, "shape") else (),
+        ary.shape,
         var_name=var_name,
         dims=var_dims,
         coords=coords,
