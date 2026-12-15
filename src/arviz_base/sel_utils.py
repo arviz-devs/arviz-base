@@ -1,5 +1,6 @@
 """Utilities for selecting and iterating on xarray objects."""
 
+import warnings
 from itertools import product, tee
 
 import numpy as np
@@ -288,6 +289,12 @@ def xarray_to_ndarray(data, *, var_names=None, combined=True, label_fun=None):
     data : ndarray
         Data values
     """
+    warnings.warn(
+        "xarray_to_ndarray is deprecated and will be removed in a future release. "
+        "Use xarray_sel_iter or xarray_var_iter instead.",
+        FutureWarning,
+        stacklevel=2,
+    )
     if label_fun is None:
         label_fun = BaseLabeller().make_label_vert
     data_to_sel = data

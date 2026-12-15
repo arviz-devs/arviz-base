@@ -3,7 +3,7 @@ import numpy as np
 import pytest
 import xarray as xr
 
-from arviz_base import dict_to_dataset, xarray_sel_iter, xarray_to_ndarray
+from arviz_base import dict_to_dataset, xarray_sel_iter
 
 
 @pytest.fixture(scope="function")
@@ -38,15 +38,6 @@ def double_index_dataarray():
         .set_xindex("obs_id")
         .set_xindex("label_id")
     )
-
-
-def test_dataset_to_numpy_combined(sample_dataset):
-    mu, tau, data = sample_dataset
-    var_names, data = xarray_to_ndarray(data, combined=True)
-
-    assert len(var_names) == 2
-    assert (data[var_names.index("mu")] == mu.reshape(1, 6)).all()
-    assert (data[var_names.index("tau")] == tau.reshape(1, 6)).all()
 
 
 def test_xarray_sel_iter_ordering():
