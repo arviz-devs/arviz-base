@@ -301,4 +301,10 @@ which sometimes requires updating default values, for example to use new algorit
     :value: 40
 
     Maximum number of :term:`arviz_plots:plots` that can be generated at once.
+
+.. py:data:: plot.prior_predictive_observed
+    :type: str
+    :value: "none"
+
+    How prior predictive plots in :mod:`arviz_plots` represent the observed data, one of "none", "summary" or "full". "none" omits the observed data, "summary" shows a point estimate plus a credible interval, and "full" shows its whole distribution.
 ```
