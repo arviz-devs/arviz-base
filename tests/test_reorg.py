@@ -94,6 +94,16 @@ class TestExtract:
         post_attrs["sample_dims"] = ["chain", "draw"]
         assert post_attrs == centered_eight.posterior.attrs
 
+    def test_weights_stratified_follow_weights(self, centered_eight):
+        n_total = centered_eight.posterior.sizes["chain"] * centered_eight.posterior.sizes["draw"]
+        weights = np.zeros(n_total)
+        weights[[2, 11, 25]] = [1, 2, 1]
+        post = extract(centered_eight, var_names="mu", num_samples=40, weights=weights)
+        flat_mu = centered_eight.posterior["mu"].values.ravel()
+        values, counts = np.unique(post.values, return_counts=True)
+        assert counts.sum() == 40
+        assert dict(zip(values, counts)) == {flat_mu[2]: 10, flat_mu[11]: 20, flat_mu[25]: 10}
+
 
 class TestDsToDa:
     def test_default(self, centered_eight):
