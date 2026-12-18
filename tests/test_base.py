@@ -352,4 +352,4 @@ def test_import_arviz_base_is_lazy_for_optional_backends():
     import arviz_base
 
     with pytest.raises(AttributeError):
-        _ = arviz_base.non_existent_symbol_xyz
+        _ = getattr(arviz_base, "non_existent_symbol_xyz")
