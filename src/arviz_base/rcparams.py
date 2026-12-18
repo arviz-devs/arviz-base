@@ -357,6 +357,10 @@ defaultParams = {  # pylint: disable=invalid-name
     "plot.backend": ("auto", _validate_backend),
     "plot.density_kind": ("auto", _make_validate_choice({"auto", "dot", "ecdf", "hist", "kde"})),
     "plot.max_subplots": (40, _validate_positive_int_or_none),
+    "plot.prior_predictive_observed": (
+        "none",
+        _make_validate_choice({"none", "summary", "full"}),
+    ),
 }
 
 

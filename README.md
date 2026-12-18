@@ -44,12 +44,12 @@ The latest development version can be installed from the main branch using pip:
 pip install git+https://github.com/arviz-devs/arviz-base.git
 ```
 
-Another option is to clone the repository and install using git and setuptools:
+Another option is to clone the repository and install using git and pip:
 
 ```
 git clone https://github.com/arviz-devs/arviz-base.git
 cd arviz-base
-python setup.py install
+python -m pip install .
 ```
 
 ## Citation
@@ -92,3 +92,7 @@ ArviZ is a non-profit project under NumFOCUS umbrella. If you want to support Ar
 [![NumFOCUS](https://raw.githubusercontent.com/arviz-devs/arviz-project/refs/heads/main/sphinx/NumFocus.png)](https://numfocus.org)
 
 [The ArviZ project website](https://www.arviz.org/en/latest/sponsors_partners.html) has more information about each sponsor and the support they provide.
+
+
+## Google Summer of Code
+ArviZ is not participating in GSoC 2027

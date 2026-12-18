@@ -1,5 +1,6 @@
 # File generated with docstub
 
+import warnings
 from collections.abc import Callable, Generator, Hashable, Mapping, Sequence
 from itertools import product, tee
 from typing import Any
