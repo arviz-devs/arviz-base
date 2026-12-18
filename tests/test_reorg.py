@@ -78,6 +78,21 @@ class TestExtract:
         post = extract(centered_eight, var_names="theta")
         assert isinstance(post, xr.DataArray)
 
+    @pytest.mark.parametrize(
+        ("kwargs", "expected"),
+        [
+            ({}, ["sample"]),
+            ({"sample_dims": "draw"}, ["draw"]),
+            ({"sample_dims": "draw", "num_samples": 10}, ["draw"]),
+            ({"combined": False}, ["chain", "draw"]),
+        ],
+    )
+    def test_dataarray_sample_dims_attr(self, centered_eight, kwargs, expected):
+        post = extract(centered_eight, var_names="theta", **kwargs)
+        assert isinstance(post, xr.DataArray)
+        assert post.attrs["sample_dims"] == expected
+        assert "sample_dims" not in centered_eight.posterior["theta"].attrs
+
     def test_weights(self, centered_eight):
         rng = np.random.default_rng()
         weights = rng.random(
