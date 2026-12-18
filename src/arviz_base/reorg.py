@@ -83,9 +83,11 @@ def extract(  # noqa: PLR0915
     Returns
     -------
     xarray.DataArray or xarray.Dataset
-        When returning a ``Dataset`` its ``sample_dims`` attribute will be updated
-        if some dimensions have been stacked or the argument `sample_dims` doesn't
-        match the attribute.
+        Its ``sample_dims`` attribute lists the sample dimensions of the output:
+        ``["sample"]`` if some dimensions have been stacked, the single sample dimension
+        if `sample_dims` has length 1, and `sample_dims` if ``combined=False``.
+        Code that reduces over the samples after a combined extraction should read
+        the dimension name from this attribute instead of assuming ``sample``.
 
     Examples
     --------
@@ -113,7 +115,6 @@ def extract(  # noqa: PLR0915
     """
     data = convert_to_dataset(data, group=group)
     sample_dims = validate_sample_dims(sample_dims, data=data)
-    data = data.assign_attrs(sample_dims=sample_dims)
     if len(sample_dims) == 1:
         combined = True
     if num_samples is not None and not combined:
@@ -147,7 +148,6 @@ def extract(  # noqa: PLR0915
 
     if combined and len(sample_dims) != 1:
         data = data.stack(sample=sample_dims)
-        data.attrs["sample_dims"] = ["sample"]
         combined_dim = "sample"
     elif len(sample_dims) == 1:
         combined_dim = sample_dims[0]
@@ -178,7 +178,7 @@ def extract(  # noqa: PLR0915
 
         data = data.isel({combined_dim: resample_indices})
 
-    return data
+    return data.assign_attrs(sample_dims=[combined_dim] if combined else list(sample_dims))
 
 
 def _stratified_resample(weights, rng, num_samples):
