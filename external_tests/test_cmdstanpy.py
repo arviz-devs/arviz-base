@@ -451,3 +451,26 @@ class TestDataCmdStanPy:
         }
         fails = check_multiple_attrs(test_dict, inference_data_false_is_false)
         assert not fails
+
+    def test_log_prior(self, data_directory):
+        """Route a saved density variable to the requested log_prior group."""
+        cmdstanpy = importorskip("cmdstanpy")
+        load = getattr(cmdstanpy, "from_output_files", None) or cmdstanpy.from_csv
+        # Use the existing fit's log_lik values to test extraction, not their meaning.
+        fit = load(os.path.join(data_directory, "warmup"))
+        result = from_cmdstanpy(
+            posterior=fit,
+            log_likelihood=False,
+            log_prior={"theta": "log_lik"},
+            coords={"school": np.arange(8)},
+            dims={"theta": ["school"]},
+            save_warmup=True,
+        )
+        expected = fit.stan_variable("log_lik", inc_warmup=True).reshape(600, 4, 8, order="F")
+        assert "log_lik" not in result.posterior
+        assert "log_lik" not in result.warmup_posterior
+        assert result.log_prior.theta.dims == ("chain", "draw", "school")
+        np.testing.assert_allclose(result.log_prior.theta.values.transpose(1, 0, 2), expected[500:])
+        np.testing.assert_allclose(
+            result.warmup_log_prior.theta.values.transpose(1, 0, 2), expected[:500]
+        )
