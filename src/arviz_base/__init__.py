@@ -1,7 +1,8 @@
-# pylint: disable=wildcard-import,wrong-import-position
+# pylint: disable=wildcard-import,wrong-import-position,undefined-all-variable
 """Base ArviZ features and converters."""
 
 import logging
+from typing import Any
 
 _log = logging.getLogger(__name__)
 
@@ -13,13 +14,6 @@ from arviz_base.datasets import clear_data_home, get_data_home, list_datasets, l
 from arviz_base.io_cmdstanpy import from_cmdstanpy
 from arviz_base.io_dict import from_dict
 from arviz_base.io_emcee import from_emcee
-from arviz_base.io_numpyro import (
-    from_numpyro,
-    from_numpyro_svi,
-    NumPyroInferenceAdapter,
-    SVIAdapter,
-    MCMCAdapter,
-)
 from arviz_base.io_pystan import from_pystan
 from arviz_base.rcparams import rc_context, rcParams
 from arviz_base.reorg import (
@@ -79,3 +73,27 @@ __all__ = [
     # transform
     "get_unconstrained_samples",
 ]
+
+_NUMPYRO_EXPORTS = (
+    "from_numpyro",
+    "from_numpyro_svi",
+    "NumPyroInferenceAdapter",
+    "SVIAdapter",
+    "MCMCAdapter",
+)
+
+
+def __getattr__(name: str) -> Any:
+    """Lazily import optional NumPyro converters on attribute access."""
+    if name in _NUMPYRO_EXPORTS:
+        from arviz_base import io_numpyro
+
+        val = getattr(io_numpyro, name)
+        globals()[name] = val
+        return val
+    raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+
+
+def __dir__() -> list[str]:
+    """Include lazy exports in directory listings."""
+    return sorted(set(__all__) | set(globals()))
