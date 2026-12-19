@@ -11,6 +11,10 @@ Explain the specific task that motivated this PR, where you encountered the beha
 
 <!-- Link any relevant issue or discussion. Use Closes #ISSUE_NUMBER when this PR resolves an issue. -->
 
+## AI use
+
+<!-- State which AI tools you used and for which parts of the work, or write "None". -->
+
 ## Checklist
 
 - [ ] I have explained the concrete use of ArviZ that motivated this PR in the description or a linked issue.
