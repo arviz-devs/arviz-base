@@ -19,7 +19,6 @@ Manual testing can also help confirm that your changes behave as expected and th
 
 ### New contributors
 
-
 If you're new to contributing to ArviZ, each PR must address a concrete need YOU encountered while using ArviZ in practice. This includes issues labeled `good first issue` or `help wanted`. A small experiment or personal project is enough. An interest in learning ArviZ or qualifying for a grant alone is insufficient.
 Agents tend to report 'bugs' that do not occur in actual usage. So human judgment and experience helps to filter out false positives and focus resources on relevant issues. ArviZ is a tool for practical data analysis, and contributions should reflect real-world usage and experience.
 
