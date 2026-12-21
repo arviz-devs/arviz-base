@@ -1,3 +1,52 @@
+<a id="v1.4.0"></a>
+# [v1.4.0](https://github.com/arviz-devs/arviz-base/releases/tag/v1.4.0) - 2026-12-21
+
+## What's Changed
+
+### New Features
+
+* Add prior_predictive_observed entry by [@aloctavodia](https://github.com/aloctavodia) in [#253](https://github.com/arviz-devs/arviz-base/pull/253)
+* Add log_prior extraction to from_cmdstanpy by [@YashAnand69](https://github.com/YashAnand69) in [#232](https://github.com/arviz-devs/arviz-base/pull/232)
+
+### Maintenance and bug fixes
+
+* Keep DataArray inputs as is in from_dict and dict_to_dataset by [@raashish1601](https://github.com/raashish1601) in [#231](https://github.com/arviz-devs/arviz-base/pull/231)
+* Drop tox-gh-actions from the test CI by [@jordandeklerk](https://github.com/jordandeklerk) in [#240](https://github.com/arviz-devs/arviz-base/pull/240)
+* Stack each variable on its own in dataset_to_dataarray by [@anishmehta24](https://github.com/anishmehta24) in [#238](https://github.com/arviz-devs/arviz-base/pull/238)
+* Fix mutation of unnamed `DataArray` in `convert_to_datatree` by [@Sh3720](https://github.com/Sh3720) in [#250](https://github.com/arviz-devs/arviz-base/pull/250)
+* Accept list inputs in ndarray_to_dataarray and dict_to_dataset by [@sohailshk](https://github.com/sohailshk) in [#248](https://github.com/arviz-devs/arviz-base/pull/248)
+* Deprecate xarray_to_ndarray by [@aloctavodia](https://github.com/aloctavodia) in [#254](https://github.com/arviz-devs/arviz-base/pull/254)
+* Fix incorrect installation instructions by [@Cherith1222](https://github.com/Cherith1222) in [#234](https://github.com/arviz-devs/arviz-base/pull/234)
+* Fix the external cmdstanpy tests on cmdstanpy 2 by [@jordandeklerk](https://github.com/jordandeklerk) in [#241](https://github.com/arviz-devs/arviz-base/pull/241)
+* Respect num_samples and normalize weights in weighted extract by [@parth-patel010](https://github.com/parth-patel010) in [#237](https://github.com/arviz-devs/arviz-base/pull/237)
+* Avoid changing input sample dimensions in extract by [@AryanRG](https://github.com/AryanRG) in [#239](https://github.com/arviz-devs/arviz-base/pull/239)
+* Set sample_dims attribute in extract by [@aloctavodia](https://github.com/aloctavodia) in [#256](https://github.com/arviz-devs/arviz-base/pull/256)
+
+### Documentation
+
+* Add `AGENTS.md` with bug guidance by [@jordandeklerk](https://github.com/jordandeklerk) in [#247](https://github.com/arviz-devs/arviz-base/pull/247)
+* Add navigation link to main ArviZ-base documentation by [@anonymousd3vil-ops](https://github.com/anonymousd3vil-ops) in [#251](https://github.com/arviz-devs/arviz-base/pull/251)
+* Clarify that ArviZ is not participating in GSoC for 2027 by [@aloctavodia](https://github.com/aloctavodia) in [#252](https://github.com/arviz-devs/arviz-base/pull/252)
+* Add templates by [@aloctavodia](https://github.com/aloctavodia) in [#255](https://github.com/arviz-devs/arviz-base/pull/255)
+* Expand contribution guidelines by [@aloctavodia](https://github.com/aloctavodia) in [#258](https://github.com/arviz-devs/arviz-base/pull/258)
+
+
+## New Contributors
+* [@raashish1601](https://github.com/raashish1601) made their first contribution in [#231](https://github.com/arviz-devs/arviz-base/pull/231)
+* [@anishmehta24](https://github.com/anishmehta24) made their first contribution in [#238](https://github.com/arviz-devs/arviz-base/pull/238)
+* [@anonymousd3vil-ops](https://github.com/anonymousd3vil-ops) made their first contribution in [#251](https://github.com/arviz-devs/arviz-base/pull/251)
+* [@Sh3720](https://github.com/Sh3720) made their first contribution in [#250](https://github.com/arviz-devs/arviz-base/pull/250)
+* [@sohailshk](https://github.com/sohailshk) made their first contribution in [#248](https://github.com/arviz-devs/arviz-base/pull/248)
+* [@Cherith1222](https://github.com/Cherith1222) made their first contribution in [#234](https://github.com/arviz-devs/arviz-base/pull/234)
+* [@parth-patel010](https://github.com/parth-patel010) made their first contribution in [#237](https://github.com/arviz-devs/arviz-base/pull/237)
+* [@AryanRG](https://github.com/AryanRG) made their first contribution in [#239](https://github.com/arviz-devs/arviz-base/pull/239)
+* [@YashAnand69](https://github.com/YashAnand69) made their first contribution in [#232](https://github.com/arviz-devs/arviz-base/pull/232)
+
+**Full Changelog**: https://github.com/arviz-devs/arviz-base/compare/v1.3.1...v1.4.0
+
+[Changes][v1.4.0]
+
+
 <a id="v1.3.1"></a>
 # [v1.3.1](https://github.com/arviz-devs/arviz-base/releases/tag/v1.3.1) - 2026-09-25
 
@@ -300,6 +349,7 @@
 [Changes][v0.4.0]
 
 
+[v1.4.0]: https://github.com/arviz-devs/arviz-base/compare/v1.3.1...v1.4.0
 [v1.3.1]: https://github.com/arviz-devs/arviz-base/compare/v1.3.0...v1.3.1
 [v1.3.0]: https://github.com/arviz-devs/arviz-base/compare/v1.2.0...v1.3.0
 [v1.2.0]: https://github.com/arviz-devs/arviz-base/compare/v1.1.0...v1.2.0
