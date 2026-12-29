@@ -279,6 +279,13 @@ which sometimes requires updating default values, for example to use new algorit
 ### plots
 
 ```{eval-rst}
+.. py:data:: plot.angle_unit
+    :type: str
+    :value: "radians"
+
+    Unit used to label angles of circular variables in :mod:`arviz_plots`,
+    one of "radians" or "degrees". The data are always in radians.
+
 .. py:data:: plot.backend
     :type: str
     :value: "auto"

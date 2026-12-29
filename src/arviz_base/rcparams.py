@@ -354,6 +354,7 @@ defaultParams = {  # pylint: disable=invalid-name
         "mean",
         _make_validate_choice({"mean", "median", "mode"}),
     ),
+    "plot.angle_unit": ("radians", _make_validate_choice({"radians", "degrees"})),
     "plot.backend": ("auto", _validate_backend),
     "plot.density_kind": ("auto", _make_validate_choice({"auto", "dot", "ecdf", "hist", "kde"})),
     "plot.max_subplots": (40, _validate_positive_int_or_none),
