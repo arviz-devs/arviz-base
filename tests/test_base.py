@@ -330,3 +330,26 @@ def test_dict_to_dataset_nested_lists():
     dataset = dict_to_dataset({"a": ary})
     assert dataset.a.dims == ("chain", "draw")
     np.testing.assert_array_equal(dataset.a.values, np.array(ary))
+
+
+def test_import_arviz_base_is_lazy_for_optional_backends():
+    import subprocess
+    import sys
+
+    code = (
+        "import sys, arviz_base; "
+        "eager = [m for m in ('arviz_base.io_numpyro', 'jax', 'numpyro', "
+        "'matplotlib', 'plotly', 'bokeh') if m in sys.modules]; "
+        "assert not eager, eager; "
+        "assert 'from_numpyro' in dir(arviz_base); "
+        "fn = arviz_base.from_numpyro; "
+        "assert fn.__name__ == 'from_numpyro'; "
+        "assert 'arviz_base.io_numpyro' in sys.modules"
+    )
+    proc = subprocess.run([sys.executable, "-c", code], capture_output=True, text=True, check=False)
+    assert proc.returncode == 0, proc.stderr or proc.stdout
+
+    import arviz_base
+
+    with pytest.raises(AttributeError):
+        _ = getattr(arviz_base, "non_existent_symbol_xyz")
