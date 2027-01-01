@@ -9,6 +9,7 @@ _log: Incomplete
 from arviz_base import labels, testing
 from arviz_base._version import __version__
 from arviz_base.base import (
+    chains_to_dataset,
     dict_to_dataset,
     generate_dims_coords,
     make_attrs,
@@ -47,6 +48,7 @@ from arviz_base.transform import get_unconstrained_samples
 __all__ = [
     "__version__",
     "citations",
+    "chains_to_dataset",
     "dict_to_dataset",
     "generate_dims_coords",
     "make_attrs",

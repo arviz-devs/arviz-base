@@ -330,3 +330,44 @@ def test_dict_to_dataset_nested_lists():
     dataset = dict_to_dataset({"a": ary})
     assert dataset.a.dims == ("chain", "draw")
     np.testing.assert_array_equal(dataset.a.values, np.array(ary))
+
+
+@pytest.mark.parametrize("counts", [(2, 4, 0), (0, 0), (2, 2)])
+def test_ragged_chains(counts):
+    from arviz_base import chains_to_dataset
+
+    chains = {
+        f"run{i}": {"x": np.arange(n) + i, "beta": np.ones((n, 2), dtype=np.int32)}
+        for i, n in enumerate(counts)
+    }
+    result = chains_to_dataset(chains)
+    assert result.sizes["sample"] == sum(counts)
+    assert result.beta.dtype == np.int32
+    for label, variables in chains.items():
+        draws = result.isel(sample=result.chain == label)
+        size = len(variables["x"])
+        assert result.draw_count.sel(chain_id=label).item() == size
+        np.testing.assert_array_equal(draws.draw, np.arange(size))
+        for name, values in variables.items():
+            np.testing.assert_array_equal(draws[name], values)
+
+
+@pytest.mark.parametrize(
+    "chains",
+    [
+        {},
+        {0: {}},
+        {0: {"x": 1}},
+        {0: {"x": [1], "y": []}},
+        {0: {"x": [1]}, 1: {"y": [2]}},
+        {0: {"x": [1]}, 1: {"x": [[2]]}},
+        {0: {"x": [1]}, 1: {"x": [2.0]}},
+        {0: {"x": [1]}, "1": {"x": [2]}},
+        {0: {"sample": [1]}},
+    ],
+)
+def test_invalid_ragged_chains(chains):
+    from arviz_base import chains_to_dataset
+
+    with pytest.raises(ValueError):
+        chains_to_dataset(chains)

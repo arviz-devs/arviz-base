@@ -454,3 +454,70 @@ def infer_stan_dtypes(stan_code):
     )
     dtypes = {key.strip(): "int" for key in re.findall(pattern_int, stan_code)}
     return dtypes
+
+
+def chains_to_dataset(chains):
+    """Pack independent chains into a contiguous sample dimension.
+
+    Parameters
+    ----------
+    chains : mapping
+        Integer or string chain IDs mapped to dictionaries of draw-first arrays.
+        Variables must have matching names, event shapes and dtypes across chains.
+        Use typed arrays for empty chains.
+
+    Returns
+    -------
+    xarray.Dataset
+        Samples in mapping order with a chain label and zero-based draw index.
+        The independent chain_id dimension retains draw_count even for empty chains.
+
+    Notes
+    -----
+    Concatenation copies values without padding or truncation. This representation
+    is for storage and selection. Diagnostics requiring rectangular chain and draw
+    dimensions cannot consume it directly.
+
+    Examples
+    --------
+    >>> ds = chains_to_dataset({0: {"x": [2, 3]}, 1: {"x": [4]}})
+    >>> ds.x.isel(sample=ds.chain == 1).values.tolist()
+    [4]
+    """
+    ids = list(chains)
+    if not ids or not chains[ids[0]]:
+        raise ValueError("Supply at least one chain and variable")
+    keys = set(chains[ids[0]])
+    if keys.intersection({"chain", "draw", "sample", "chain_id", "draw_count"}):
+        raise ValueError("Reserved coordinate name")
+    arrays = {key: [] for key in chains[ids[0]]}
+    counts = []
+    for label, variables in chains.items():
+        if set(variables) != keys:
+            raise ValueError(f"Inconsistent variables in chain {label}")
+        lengths = set()
+        for key, value in variables.items():
+            a = np.asarray(value)
+            if not a.ndim or a.dtype.hasobject:
+                raise ValueError(f"Expected a dense draw-first array for {key}")
+            prior = arrays[key]
+            if prior and (prior[0].shape[1:] != a.shape[1:] or prior[0].dtype != a.dtype):
+                raise ValueError(f"Inconsistent shape or dtype for {key}")
+            prior.append(a)
+            lengths.add(len(a))
+        if len(lengths) != 1:
+            raise ValueError(f"Inconsistent draw counts within chain {label}")
+        counts.append(lengths.pop())
+    if len({type(x) for x in ids}) != 1 or not all(isinstance(x, (str, int)) for x in ids):
+        raise ValueError("Use homogeneous integer or string labels")
+    ds = dict_to_dataset(
+        {k: np.concatenate(v) for k, v in arrays.items()},
+        sample_dims=["sample"],
+        check_conventions=False,
+    )
+    return ds.assign_coords(
+        chain_id=ids,
+        draw_count=("chain_id", counts),
+        chain=("sample", np.repeat(ids, counts)),
+        draw=("sample", np.concatenate([np.arange(n) for n in counts])),
+    )
