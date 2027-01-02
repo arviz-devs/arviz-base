@@ -461,7 +461,7 @@ def chains_to_dataset(chains):
 
     Parameters
     ----------
-    chains : mapping
+    chains : mapping of {hashable_key : mapping of {str : array_like}}
         Integer or string chain IDs mapped to dictionaries of draw-first arrays.
         Variables must have matching names, event shapes and dtypes across chains.
         Use typed arrays for empty chains.
